@@ -132,7 +132,7 @@
 <body class="bg-white text-slate-900 antialiased selection:bg-gold selection:text-white">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-32 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-gold/40 bg-navy px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
+  <div id="toast" class="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 hidden items-center gap-2.5 rounded-xl border border-gold/40 bg-navy px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
     <i data-lucide="check-circle-2" class="h-4 w-4 text-gold-light shrink-0"></i>
     <span id="toast-message">Copied to clipboard</span>
   </div>
@@ -147,9 +147,9 @@
           alt="Best Shutter Services & Installations Logo"
           class="h-12 w-auto object-contain"
         />
-        <div class="hidden sm:block">
-          <span class="block text-base font-extrabold tracking-tight text-navy leading-none">BEST SHUTTER</span>
-          <span class="block text-[11px] font-semibold tracking-wider text-gold-dark mt-1">QUALITY &bull; SECURITY &bull; RELIABILITY</span>
+        <div>
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-navy leading-none">BEST SHUTTER</span>
+          <span class="block text-[9px] sm:text-[11px] font-semibold tracking-wider text-gold-dark mt-0.5 sm:mt-1">QUALITY &bull; SECURITY &bull; RELIABILITY</span>
         </div>
       </a>
 
@@ -160,7 +160,11 @@
         <a href="#contact" class="hover:text-gold-dark transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <a href="tel:+601168737031" aria-label="Call Best Shutter" class="sm:hidden inline-flex items-center gap-1.5 rounded-lg bg-navy px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-navy-light transition-colors">
+          <i data-lucide="phone" class="h-3.5 w-3.5 text-gold-light"></i>
+          <span>Call</span>
+        </a>
         <a href="#contact" class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-light transition-colors shadow-sm">
           <i data-lucide="ruler" class="h-4 w-4 text-gold-light"></i>
           <span>Free Site Visit</span>
@@ -229,12 +233,13 @@
       <div class="lg:col-span-6">
         <div id="hero-shutter-frame" class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
           <!-- Top Roller Shutter Barrel Housing -->
-          <div class="shutter-housing relative z-20 flex items-center justify-between px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-200">
-            <span class="flex items-center gap-1.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-gold-light"></span>
-              <span>Best Shutter &bull; Zincalume Bay</span>
+          <div class="shutter-housing relative z-20 flex items-center justify-between gap-2 px-3 sm:px-4 py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-widest text-slate-200">
+            <span class="flex items-center gap-1.5 truncate">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-light shrink-0"></span>
+              <span class="sm:hidden">Zincalume Bay</span>
+              <span class="hidden sm:inline">Best Shutter &bull; Zincalume Bay</span>
             </span>
-            <span id="shutter-status-label" class="text-gold-light">Scroll to Open &darr; 60%</span>
+            <span id="shutter-status-label" class="text-gold-light shrink-0">Scroll &darr; 60%</span>
           </div>
 
           <!-- Image Viewport with Scroll-Linked Shutter Curtain -->
@@ -566,7 +571,7 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with Best Shutter on WhatsApp"
-    class="whatsapp-pulse fixed bottom-16 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500 transition-all hover:scale-105"
+    class="whatsapp-pulse fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-900/25 hover:bg-emerald-500 transition-all hover:scale-105"
   >
     <i data-lucide="message-circle" class="h-5 w-5 shrink-0"></i>
     <span>WhatsApp Us</span>
@@ -1013,7 +1018,8 @@
           heroImg.style.transform = `scale(${imgScale.toFixed(3)})`;
 
           if (statusLabel) {
-            statusLabel.textContent = openPercent >= 99 ? "FULLY OPEN ✓" : `Scroll to Open ↓ ${openPercent}%`;
+            const isMobile = window.innerWidth < 640;
+            statusLabel.textContent = openPercent >= 99 ? "OPEN ✓" : (isMobile ? `Open ↓ ${openPercent}%` : `Scroll to Open ↓ ${openPercent}%`);
           }
         }
         ticking = false;
